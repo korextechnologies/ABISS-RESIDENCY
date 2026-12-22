@@ -1,1 +1,1872 @@
 
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#09090B">
+  <meta name="description" content="ABISS RESIDENCY — Complimentary Guest Wi-Fi, Google Reviews, Instant Concierge & Essential Links in One Scan.">
+  <title>ABISS RESIDENCY — Smart QR Hub</title>
+
+  <style>
+    /* ==========================================================================
+       MOBILE-FIRST LUXURY DESIGN TOKENS (DARK GOLD / BRIGHT IVORY / EMERALD)
+       Zero external frameworks or CDN fonts. Ultra-fast load for mobile QR scans.
+       ========================================================================== */
+    :root {
+      --radius-xl: 24px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --font-serif: 'Didot', 'Bodoni MT', 'Baskerville', Georgia, 'Times New Roman', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* THEME 1: DARK (OBSIDIAN & WARM GOLD) */
+    [data-theme="dark"] {
+      --bg-base: #09090B;
+      --scrim-rgb: 9, 9, 11;
+      --glow-rgb: 212, 175, 55;
+
+      /* Adjust last number (0.26 = 26%) to change card transparency */
+      --glass-bg: rgba(12, 12, 16, 0.26);
+      --glass-bg-hover: rgba(18, 18, 24, 0.40);
+      --glass-border: rgba(243, 217, 139, 0.34);
+      --glass-border-strong: rgba(243, 217, 139, 0.54);
+      --glass-inset: rgba(9, 9, 12, 0.58);
+      --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      --glass-blur: 10px;
+      --card-text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+
+      --accent: #D4AF37;
+      --accent-light: #F3D98B;
+      --accent-deep: #9A7B2C;
+      --accent-soft-bg: rgba(212, 175, 55, 0.20);
+
+      --text-primary: #FFFFFF;
+      --text-secondary: #ECE7DC;
+      --text-muted: #C2BBAE;
+      --hero-title-grad: linear-gradient(180deg, #FFFDF8 0%, #F3D98B 100%);
+      --hero-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+
+      --cta-bg: linear-gradient(135deg, rgba(243, 217, 139, 0.84) 0%, rgba(212, 175, 55, 0.78) 55%, rgba(161, 128, 42, 0.76) 100%);
+      --cta-border: rgba(255, 248, 224, 0.58);
+      --cta-text: #120E05;
+      --cta-sub: rgba(18, 14, 5, 0.82);
+      --cta-shadow: 0 10px 26px rgba(212, 175, 55, 0.30);
+
+      --logo-bg: radial-gradient(circle at 30% 25%, rgba(38, 34, 27, 0.30) 0%, rgba(12, 12, 16, 0.24) 100%);
+      --logo-stroke: #F3D98B;
+      --logo-fill: #D4AF37;
+
+      --wa-bg: rgba(37, 211, 102, 0.22);
+      --wa-border: rgba(74, 222, 128, 0.42);
+      --wa-color: #4ADE80;
+
+      --sheet-bg: linear-gradient(180deg, #18171C 0%, #0C0C0F 100%);
+      --studio-bg: rgba(16, 16, 20, 0.94);
+      --copied-bg: rgba(34, 197, 94, 0.22);
+      --copied-border: rgba(74, 222, 128, 0.52);
+      --copied-text: #86EFAC;
+    }
+
+    /* THEME 2: IVORY (BRIGHT WARM IVORY & CHAMPAGNE BRONZE) */
+    [data-theme="ivory"] {
+      --bg-base: #FAF7F2;
+      --scrim-rgb: 250, 247, 242;
+      --glow-rgb: 197, 155, 67;
+
+      /* Adjust last number (0.28 = 28%) to change card transparency */
+      --glass-bg: rgba(255, 253, 250, 0.28);
+      --glass-bg-hover: rgba(255, 255, 255, 0.44);
+      --glass-border: rgba(255, 253, 250, 0.50);
+      --glass-border-strong: rgba(154, 114, 40, 0.52);
+      --glass-inset: rgba(244, 238, 228, 0.72);
+      --glass-shadow: 0 8px 24px rgba(30, 22, 10, 0.14);
+      --glass-blur: 10px;
+      --card-text-shadow: 0 1px 8px rgba(255, 253, 250, 0.85);
+
+      --accent: #9A7228;
+      --accent-light: #C59B43;
+      --accent-deep: #735217;
+      --accent-soft-bg: rgba(154, 114, 40, 0.18);
+
+      --text-primary: #1A1612;
+      --text-secondary: #3A332B;
+      --text-muted: #5C5349;
+      --hero-title-grad: linear-gradient(180deg, #1E1A16 0%, #6B4D18 100%);
+      --hero-shadow: 0 2px 12px rgba(250, 247, 242, 0.92);
+
+      --cta-bg: linear-gradient(135deg, rgba(217, 180, 98, 0.84) 0%, rgba(180, 135, 49, 0.78) 55%, rgba(141, 101, 29, 0.78) 100%);
+      --cta-border: rgba(255, 250, 238, 0.55);
+      --cta-text: #FFFDF8;
+      --cta-sub: rgba(255, 253, 248, 0.90);
+      --cta-shadow: 0 10px 26px rgba(154, 114, 40, 0.26);
+
+      --logo-bg: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.32) 0%, rgba(243, 235, 224, 0.24) 100%);
+      --logo-stroke: #8A641E;
+      --logo-fill: #B48731;
+
+      --wa-bg: rgba(22, 163, 74, 0.18);
+      --wa-border: rgba(22, 163, 74, 0.36);
+      --wa-color: #15803D;
+
+      --sheet-bg: linear-gradient(180deg, #FFFDF9 0%, #F5EFE6 100%);
+      --studio-bg: rgba(255, 253, 249, 0.96);
+      --copied-bg: rgba(22, 163, 74, 0.14);
+      --copied-border: rgba(22, 163, 74, 0.45);
+      --copied-text: #15803D;
+    }
+
+    /* THEME 3: EMERALD (DEEP ROYAL EMERALD & ANTIQUE GOLD) */
+    [data-theme="emerald"] {
+      --bg-base: #071411;
+      --scrim-rgb: 7, 20, 17;
+      --glow-rgb: 212, 175, 55;
+
+      /* Adjust last number (0.26 = 26%) to change card transparency */
+      --glass-bg: rgba(8, 26, 21, 0.26);
+      --glass-bg-hover: rgba(12, 38, 31, 0.40);
+      --glass-border: rgba(243, 217, 139, 0.32);
+      --glass-border-strong: rgba(243, 217, 139, 0.52);
+      --glass-inset: rgba(6, 17, 14, 0.60);
+      --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.30);
+      --glass-blur: 10px;
+      --card-text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+
+      --accent: #D4AF37;
+      --accent-light: #F3D98B;
+      --accent-deep: #9A7B2C;
+      --accent-soft-bg: rgba(212, 175, 55, 0.20);
+
+      --text-primary: #FFFFFF;
+      --text-secondary: #E0EFE9;
+      --text-muted: #B0C9BF;
+      --hero-title-grad: linear-gradient(180deg, #FFFFFF 0%, #F3D98B 100%);
+      --hero-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+
+      --cta-bg: linear-gradient(135deg, rgba(243, 217, 139, 0.84) 0%, rgba(212, 175, 55, 0.78) 55%, rgba(155, 122, 38, 0.76) 100%);
+      --cta-border: rgba(255, 248, 224, 0.55);
+      --cta-text: #0C1410;
+      --cta-sub: rgba(12, 20, 16, 0.82);
+      --cta-shadow: 0 10px 26px rgba(212, 175, 55, 0.28);
+
+      --logo-bg: radial-gradient(circle at 30% 25%, rgba(18, 51, 42, 0.30) 0%, rgba(7, 20, 17, 0.24) 100%);
+      --logo-stroke: #F3D98B;
+      --logo-fill: #D4AF37;
+
+      --wa-bg: rgba(37, 211, 102, 0.20);
+      --wa-border: rgba(74, 222, 128, 0.38);
+      --wa-color: #4ADE80;
+
+      --sheet-bg: linear-gradient(180deg, #0E2620 0%, #071411 100%);
+      --studio-bg: rgba(9, 24, 20, 0.96);
+      --copied-bg: rgba(34, 197, 94, 0.22);
+      --copied-border: rgba(74, 222, 128, 0.52);
+      --copied-text: #86EFAC;
+    }
+
+    /* ==========================================================================
+       RESET & DEDICATED MOBILE-PHONE SHELL
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      width: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-base);
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Full-width mobile app shell (centered cleanly at phone width on larger viewports) */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+    }
+
+    /* ==========================================================================
+       FULL-BLEED MOBILE BACKGROUND SLIDESHOW (ZERO GRADIENT OVERLAY)
+       ========================================================================== */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-fallback-art {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(var(--glow-rgb), 0.26) 0%, transparent 60%),
+        linear-gradient(155deg, rgba(var(--scrim-rgb), 0.92) 0%, var(--bg-base) 100%);
+    }
+
+    .bg-fallback-art svg {
+      width: 100%;
+      height: 100%;
+      opacity: 0.24;
+      display: block;
+    }
+
+    .bg-slideshow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .bg-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      opacity: 0;
+      z-index: 1;
+      transform: scale3d(1, 1, 1);
+      will-change: opacity, transform;
+      transition: opacity 1.15s ease-in-out;
+    }
+
+    .bg-slide.is-active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .bg-slide.is-zooming {
+      animation: kenBurnsZoom var(--kb-duration, 4400ms) linear forwards;
+    }
+
+    @keyframes kenBurnsZoom {
+      0% { transform: scale3d(1, 1, 1); }
+      100% { transform: scale3d(1.11, 1.11, 1); }
+    }
+
+    /* ==========================================================================
+       FLOATING PREVIEW STUDIO (Hidden when CONFIG.showPreviewBar is false)
+       ========================================================================== */
+    .preview-toggle-btn {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top, 10px));
+      right: 12px;
+      z-index: 60;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border-strong);
+      background: var(--studio-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s var(--ease-out);
+    }
+
+    .preview-toggle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .preview-toggle-btn.is-hidden {
+      display: none;
+    }
+
+    .preview-drawer {
+      position: fixed;
+      top: max(50px, calc(env(safe-area-inset-top, 10px) + 42px));
+      right: 12px;
+      left: 12px;
+      max-width: 350px;
+      margin-left: auto;
+      z-index: 65;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      background: var(--studio-bg);
+      border: 1px solid var(--glass-border-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.52);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .preview-drawer.is-open {
+      display: flex;
+    }
+
+    .studio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .studio-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--accent-light);
+    }
+
+    [data-theme="ivory"] .studio-title {
+      color: var(--accent-deep);
+    }
+
+    .studio-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .studio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .studio-label {
+      font-size: 0.68rem;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+    }
+
+    .studio-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .studio-pill--full {
+      grid-column: 1 / -1;
+    }
+
+    .studio-pill {
+      padding: 7px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .studio-pill.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft-bg);
+      color: var(--accent-light);
+    }
+
+    [data-theme="ivory"] .studio-pill.is-active {
+      color: var(--accent-deep);
+    }
+
+    .studio-uploads {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .studio-upload-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px dashed var(--glass-border-strong);
+      background: var(--accent-soft-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .studio-reset-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.7rem;
+      text-decoration: underline;
+      cursor: pointer;
+      align-self: flex-end;
+      padding: 2px 0;
+    }
+
+    .sr-file-input {
+      display: none;
+    }
+
+    /* ==========================================================================
+       MOBILE FOREGROUND STACK (FITS CLEANLY ON A SINGLE PHONE SCREEN)
+       ========================================================================== */
+    .hub-foreground {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: max(20px, env(safe-area-inset-top, 20px)) 14px max(18px, env(safe-area-inset-bottom, 18px));
+      gap: 12px;
+    }
+
+    .app-shell.has-studio .hub-foreground {
+      padding-top: max(50px, calc(env(safe-area-inset-top, 10px) + 40px));
+    }
+
+    /* 1. TOP BRAND HEADER WITH CIRCULAR LOGO (NO BACKGROUND BUBBLE) */
+    .hero-header {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 7px;
+      padding: 12px 10px 10px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    .logo-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--logo-bg);
+      border: 2px solid var(--glass-border-strong);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      flex-shrink: 0;
+    }
+
+    .logo-custom-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .logo-svg-crest {
+      width: 100%;
+      height: 100%;
+      padding: 6px;
+      display: block;
+    }
+
+    .logo-custom-img.is-hidden,
+    .logo-svg-crest.is-hidden {
+      display: none;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.78rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+      background: var(--hero-title-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.72));
+    }
+
+    [data-theme="ivory"] .brand-title {
+      filter: drop-shadow(0 2px 10px rgba(250, 247, 242, 0.95));
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      font-weight: 550;
+      color: var(--text-primary);
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    [data-theme="ivory"] .brand-subtitle {
+      text-shadow: 0 1px 10px rgba(250, 247, 242, 0.96);
+    }
+
+    /* 2. SPOTLIGHT PRIORITY ROW (ABOVE THE FOLD ON MOBILE) */
+    .spotlight-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .spotlight-card {
+      position: relative;
+      min-height: 112px;
+      padding: 13px 12px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .spotlight-card:active {
+      transform: scale(0.97);
+    }
+
+    .spotlight-card:focus-visible {
+      outline: 2px solid var(--accent-light);
+      outline-offset: 2px;
+    }
+
+    .card-wifi {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border-strong);
+      color: var(--text-primary);
+      backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+      box-shadow: var(--glass-shadow);
+      font-family: inherit;
+    }
+
+    .card-wifi .spotlight-title,
+    .card-wifi .spotlight-sub {
+      text-shadow: var(--card-text-shadow);
+    }
+
+    .wifi-icon-pill {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent-soft-bg);
+      border: 1px solid var(--glass-border-strong);
+      color: var(--accent-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    [data-theme="ivory"] .wifi-icon-pill {
+      color: var(--accent);
+    }
+
+    .spotlight-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
+    }
+
+    .spotlight-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+
+    .spotlight-sub {
+      font-size: 0.71rem;
+      color: var(--text-secondary);
+      line-height: 1.25;
+    }
+
+    .card-review {
+      background: var(--cta-bg);
+      border: 1px solid var(--cta-border);
+      color: var(--cta-text);
+      backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+      box-shadow: var(--cta-shadow);
+    }
+
+    .review-top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .google-icon-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stars-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.14);
+      color: var(--cta-text);
+      flex-shrink: 0;
+    }
+
+    .card-review .spotlight-sub {
+      color: var(--cta-sub);
+      font-weight: 500;
+    }
+
+    /* 3. MOBILE BENTO ACTION GRID (2 COLUMNS x ANY NUMBER OF ROWS) */
+    .bento-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .bento-tile {
+      min-height: 62px;
+      padding: 10px 10px;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+      box-shadow: var(--glass-shadow);
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      transition: transform 0.16s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .bento-tile:active {
+      transform: scale(0.97);
+    }
+
+    .bento-tile:focus-visible {
+      outline: 2px solid var(--accent-light);
+      outline-offset: 2px;
+    }
+
+    /* Keep layout balanced by spanning the last tile full-width when total tiles are odd */
+    .bento-tile:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .bento-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--accent-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    [data-theme="ivory"] .bento-icon {
+      color: var(--accent);
+    }
+
+    .bento-icon--wa {
+      background: var(--wa-bg);
+      border-color: var(--wa-border);
+      color: var(--wa-color);
+    }
+
+    [data-theme="ivory"] .bento-icon--wa {
+      color: var(--wa-color);
+    }
+
+    .bento-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .bento-title {
+      font-size: 0.82rem;
+      font-weight: 650;
+      color: var(--text-primary);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: var(--card-text-shadow);
+    }
+
+    .bento-sub {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      line-height: 1.25;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: var(--card-text-shadow);
+    }
+
+    /* 4. COMPACT FROSTED FOOTER */
+    .hub-footer {
+      width: 100%;
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .footer-pill {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-align: center;
+      text-shadow: var(--card-text-shadow);
+    }
+
+    /* ==========================================================================
+       5. MULTI-WI-FI MOBILE SLIDE-UP BOTTOM SHEET (FIXED OVERLAY)
+       ========================================================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
+    }
+
+    .sheet-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .wifi-sheet {
+      width: 100%;
+      max-width: 430px;
+      max-height: 84dvh;
+      background: var(--sheet-bg);
+      border-top: 1px solid var(--glass-border-strong);
+      border-radius: 26px 26px 0 0;
+      padding: 12px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.55);
+      transform: translateY(100%);
+      transition: transform 0.32s var(--ease-out);
+    }
+
+    .sheet-backdrop.is-open .wifi-sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--glass-border-strong);
+      margin: 0 auto 2px;
+      flex-shrink: 0;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sheet-title {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 500;
+      color: var(--accent-light);
+      letter-spacing: 0.02em;
+    }
+
+    [data-theme="ivory"] .sheet-title {
+      color: var(--accent-deep);
+    }
+
+    .sheet-subtitle {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .sheet-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .wifi-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      padding-right: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .wifi-net-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wifi-zone-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 6px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-light);
+      background: var(--accent-soft-bg);
+      border: 1px solid var(--glass-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    [data-theme="ivory"] .wifi-zone-badge {
+      color: var(--accent-deep);
+    }
+
+    .wifi-creds-box {
+      background: var(--glass-inset);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wifi-cred-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wifi-cred-row + .wifi-cred-row {
+      padding-top: 8px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .wifi-cred-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .wifi-ssid-val {
+      font-size: 0.88rem;
+      font-weight: 650;
+      color: var(--text-primary);
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .wifi-pass-val {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+      text-align: right;
+      user-select: all;
+    }
+
+    .wifi-note {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: -2px;
+    }
+
+    .btn-copy-pass {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border-strong);
+      background: var(--accent-soft-bg);
+      color: var(--accent-light);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.14s var(--ease-out);
+    }
+
+    [data-theme="ivory"] .btn-copy-pass {
+      color: var(--accent-deep);
+    }
+
+    .btn-copy-pass:active {
+      transform: scale(0.98);
+    }
+
+    .btn-copy-pass.is-copied {
+      background: var(--copied-bg);
+      border-color: var(--copied-border);
+      color: var(--copied-text);
+    }
+
+    /* Floating Copy Toast */
+    .copy-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      z-index: 200;
+      transform: translate(-50%, 16px);
+      background: var(--studio-bg);
+      border: 1px solid var(--glass-border-strong);
+      color: var(--text-primary);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-out);
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .copy-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- FULL-BLEED PORTRAIT MOBILE BACKGROUND SLIDESHOW (ZERO GRADIENT OVERLAY) -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-fallback-art">
+      <svg viewBox="0 0 430 932" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="archStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F3D98B" stop-opacity="0.6"/>
+            <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#9A7B2C" stop-opacity="0.05"/>
+          </linearGradient>
+        </defs>
+        <path d="M20 340 L215 100 L410 340" stroke="url(#archStroke)" stroke-width="1.2" fill="none"/>
+        <path d="M80 340 L215 165 L350 340" stroke="url(#archStroke)" stroke-width="0.9" fill="none"/>
+        <line x1="140" y1="255" x2="140" y2="560" stroke="url(#archStroke)" stroke-width="0.8"/>
+        <line x1="215" y1="165" x2="215" y2="560" stroke="url(#archStroke)" stroke-width="0.8"/>
+        <line x1="290" y1="255" x2="290" y2="560" stroke="url(#archStroke)" stroke-width="0.8"/>
+        <circle cx="215" cy="190" r="110" stroke="url(#archStroke)" stroke-width="0.7" fill="none"/>
+      </svg>
+    </div>
+    <div id="bg-slideshow" class="bg-slideshow"></div>
+  </div>
+
+  <!-- FLOATING THEME & PHOTO STUDIO (Hidden automatically when CONFIG.showPreviewBar is false) -->
+  <button type="button" id="btn-toggle-studio" class="preview-toggle-btn" aria-expanded="false" aria-controls="preview-drawer">
+    <span aria-hidden="true">&#127912;</span>
+    <span>Test Themes &amp; Logo</span>
+  </button>
+
+  <aside id="preview-drawer" class="preview-drawer" aria-label="Theme and Photo Preview Studio">
+    <div class="studio-header">
+      <span class="studio-title">Live Theme &amp; Logo Studio</span>
+      <button type="button" id="btn-close-studio" class="studio-close" aria-label="Close preview studio">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="studio-group">
+      <span class="studio-label">Color Theme</span>
+      <div class="studio-pills" role="group" aria-label="Select Color Theme">
+        <button type="button" class="studio-pill is-active" data-set-theme="dark">Dark Gold</button>
+        <button type="button" class="studio-pill" data-set-theme="ivory">Bright Ivory</button>
+        <button type="button" class="studio-pill" data-set-theme="emerald">Emerald</button>
+      </div>
+    </div>
+
+    <div class="studio-group">
+      <span class="studio-label">Mobile Portrait Backgrounds</span>
+      <div class="studio-pills" role="group" aria-label="Select Sample Background">
+        <button type="button" id="btn-sample-slideshow" class="studio-pill studio-pill--full is-active">&#9654; Auto Slideshow (3s Slow Zoom)</button>
+        <button type="button" class="studio-pill" data-sample-photo="0">Villa View</button>
+        <button type="button" class="studio-pill" data-sample-photo="1">Luxury Suite</button>
+        <button type="button" class="studio-pill" data-sample-photo="2">Pool Lounge</button>
+      </div>
+    </div>
+
+    <div class="studio-group">
+      <span class="studio-label">Test From Your Phone Gallery</span>
+      <div class="studio-uploads">
+        <label class="studio-upload-btn" for="input-upload-photo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          <span>Upload Photo(s)</span>
+        </label>
+        <label class="studio-upload-btn" for="input-upload-logo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v8"></path><path d="M8 12h8"></path></svg>
+          <span>Upload Logo</span>
+        </label>
+        <input id="input-upload-photo" class="sr-file-input" type="file" accept="image/*" multiple>
+        <input id="input-upload-logo" class="sr-file-input" type="file" accept="image/*">
+      </div>
+      <button type="button" id="btn-reset-logo" class="studio-reset-link">Reset to Default SVG Logo</button>
+    </div>
+  </aside>
+
+  <!-- MOBILE SMART QR HUB CONTAINER -->
+  <main id="app-shell" class="app-shell" aria-label="ABISS RESIDENCY Smart QR Hub">
+    <div class="hub-foreground">
+
+      <!-- 1. TOP HERO HEADER WITH CIRCULAR LOGO -->
+      <header class="hero-header">
+        <div class="logo-circle">
+          <img id="brand-logo-img" class="logo-custom-img is-hidden" alt="ABISS RESIDENCY Logo">
+          <svg id="brand-logo-svg" class="logo-svg-crest" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="50,9 53.5,13.5 50,18 46.5,13.5" fill="var(--logo-fill)"/>
+            <path d="M18 44 L50 18 L82 44" fill="none" stroke="var(--logo-stroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 44 L50 26 L72 44" fill="none" stroke="var(--logo-fill)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.9"/>
+            <line x1="20" y1="45" x2="20" y2="71" stroke="var(--logo-stroke)" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.82"/>
+            <line x1="80" y1="45" x2="80" y2="71" stroke="var(--logo-stroke)" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.82"/>
+            <text x="50" y="62" text-anchor="middle" font-family="Didot, Bodoni MT, Baskerville, Georgia, serif" font-size="16" font-weight="600" letter-spacing="1.6" fill="var(--logo-stroke)">ABISS</text>
+            <line x1="18" y1="73" x2="82" y2="73" stroke="var(--logo-fill)" stroke-width="1.6" stroke-linecap="round"/>
+            <text x="50" y="85" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="6.4" font-weight="600" letter-spacing="2.2" fill="var(--logo-stroke)" fill-opacity="0.92">RESIDENCY</text>
+          </svg>
+        </div>
+        <h1 id="brand-name" class="brand-title">ABISS RESIDENCY</h1>
+        <p id="brand-subtitle" class="brand-subtitle">Welcome &bull; Everything You Need in One Scan</p>
+      </header>
+
+      <!-- 2. SPOTLIGHT PRIORITY ROW (ABOVE THE FOLD ON MOBILE) -->
+      <section class="spotlight-row" aria-label="Primary Guest Actions">
+        <!-- Left: Multi-Zone Guest Wi-Fi -->
+        <button type="button" id="btn-open-wifi" class="spotlight-card card-wifi" aria-haspopup="dialog" aria-controls="wifi-modal">
+          <span class="wifi-icon-pill" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+              <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+              <line x1="12" y1="20" x2="12.01" y2="20"></line>
+            </svg>
+          </span>
+          <span class="spotlight-text">
+            <span class="spotlight-title">Complimentary Wi-Fi</span>
+            <span id="wifi-trigger-sub" class="spotlight-sub">4 Networks &bull; Tap to View</span>
+          </span>
+        </button>
+
+        <!-- Right: Prominent Warm-Gold Google Review CTA -->
+        <a id="link-google-review" class="spotlight-card card-review" href="https://search.google.com/local/writereview?placeid=ChIJQe7Qn6WDGjkRq7hVS-fmVSI" target="_blank" rel="noopener noreferrer">
+          <span class="review-top-row" aria-hidden="true">
+            <span class="google-icon-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+            </span>
+            <span class="stars-pill">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+          </span>
+          <span class="spotlight-text">
+            <span class="spotlight-title">Rate Us on Google</span>
+            <span class="spotlight-sub">5 sec &bull; Thank you!</span>
+          </span>
+        </a>
+      </section>
+
+      <!-- 3. CUSTOMIZABLE 2-COLUMN MOBILE BENTO GRID (Rendered cleanly from CONFIG) -->
+      <section id="bento-grid" class="bento-grid" aria-label="Concierge and Brand Links"></section>
+
+      <!-- 4. FOOTER -->
+      <footer class="hub-footer">
+        <span id="footer-credit" class="footer-pill">Smart QR Hub by Korex Technologies</span>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- 5. MULTI-WI-FI MOBILE SLIDE-UP BOTTOM SHEET -->
+  <div id="wifi-modal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="wifi-modal-title" aria-hidden="true">
+    <div class="wifi-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 id="wifi-modal-title" class="sheet-title">Complimentary Guest Wi-Fi</h2>
+          <p class="sheet-subtitle">Pick the strongest signal near you, then tap Copy.</p>
+        </div>
+        <button type="button" id="btn-close-wifi" class="sheet-close-btn" aria-label="Close Wi-Fi sheet">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div id="wifi-list" class="wifi-list"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING FEEDBACK TOAST -->
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">Password copied</div>
+
+  <script>
+    /**
+     * =========================================================================
+     * SMART QR HUB — MASTER CONFIGURATION (LIVE READY FOR GITHUB PAGES)
+     * Edit ONLY this block to customize branding, theme, portrait slideshow
+     * photos, circular logo, Wi-Fi zones, or ANY button title/link/icon.
+     * =========================================================================
+     */
+    const CONFIG = {
+      // Brand Identity
+      brandName: "ABISS RESIDENCY",
+      subtitle: "Welcome • Everything You Need in One Scan",
+
+      // Visual Theme: "dark" (Obsidian & Gold) | "ivory" (Bright Ivory) | "emerald" (Royal Emerald)
+      theme: "dark",
+
+      // Hidden for live guests (set to true only if you want to preview themes again)
+      showPreviewBar: false,
+
+      // Background Slideshow Photos (Matches the exact files in your GitHub repo)
+      backgroundImages: [
+        "image 1.jpg",
+        "image 2.jpg",
+        "image 3.jpg",
+        "image 4.jpg"
+      ],
+      slideshowInterval: 3000,
+      slideshowZoom: true,
+
+      // Circular Logo (Matches logo.png in your GitHub repo)
+      logoUrl: "logo.png",
+
+      // Priority #1 — Multi-Zone Guest Wi-Fi Networks
+      wifiNetworks: [
+        {
+          zone: "Ground Floor",
+          ssid: "Airtel_Abiss residency",
+          password: "Abiss@4567",
+          note: "High-speed Airtel Fiber • Ground Floor & Reception"
+        },
+        {
+          zone: "1st Floor",
+          ssid: "Airtel_Abiss residency",
+          password: "Abiss@4567",
+          note: "High-speed Airtel Fiber • 1st Floor Rooms"
+        },
+        {
+          zone: "2nd Floor",
+          ssid: "Airtel_Abiss residency",
+          password: "Abiss@4567",
+          note: "High-speed Airtel Fiber • 2nd Floor Rooms"
+        },
+        {
+          zone: "3rd Floor",
+          ssid: "Airtel_Abiss residency",
+          password: "Abiss@4567",
+          note: "High-speed Airtel Fiber • 3rd Floor Rooms"
+        }
+      ],
+
+      // Priority #2 — Google Maps Review Link (Primary Gold CTA)
+      googleReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJQe7Qn6WDGjkRq7hVS-fmVSI",
+
+      // Priority #3 — Instant WhatsApp & Direct Call (Set number to "" to hide)
+      whatsapp: {
+        title: "WhatsApp",
+        subtitle: "Help & Support",
+        number: "918968093400",
+        message: "Hi ABISS RESIDENCY Team, I need assistance. Room No.: "
+      },
+      phone: {
+        title: "Call Reception",
+        subtitle: "+91 89680 93400",
+        number: "+918968093400"
+      },
+
+      // Priority #4 — Fully Customizable Action Buttons (Edit, reorder, add, or remove any tile)
+      // Available icons: "globe", "instagram", "youtube", "map", "menu", "file", "calendar", "mail", "facebook", "link"
+      customButtons: [
+        {
+          title: "Website",
+          subtitle: "hotelabissresidency.com",
+          url: "https://www.hotelabissresidency.com/",
+          icon: "globe"
+        },
+        {
+          title: "Instagram",
+          subtitle: "@abiss_residency",
+          url: "https://instagram.com/abiss_residency",
+          icon: "instagram"
+        }
+      ],
+
+      // Footer Credit
+      footerCredit: "Smart QR Hub by Korex Technologies"
+    };
+
+    /* =========================================================================
+       APPLICATION LOGIC (No edits needed below for standard customization)
+       ========================================================================= */
+    (function initSmartQrHub() {
+      "use strict";
+
+      const $ = function (id) { return document.getElementById(id); };
+
+      // Vertical 9:16 Portrait Mobile Luxury Property Photos (Fallback only)
+      const SAMPLE_PHOTOS = [
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=720&h=1280&q=80",
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=720&h=1280&q=80",
+        "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=720&h=1280&q=80"
+      ];
+
+      const THEME_META_COLORS = {
+        dark: "#09090B",
+        ivory: "#FAF7F2",
+        emerald: "#071411"
+      };
+
+      const ICONS = {
+        whatsapp: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"><path d="M12.031 2C6.504 2 2.01 6.494 2.01 12.02c0 1.766.462 3.49 1.339 5.01L2 22l5.095-1.336a9.975 9.975 0 0 0 4.936 1.304h.005c5.525 0 10.02-4.494 10.02-10.021C22.056 6.495 17.561 2 12.031 2zm5.845 14.23c-.246.693-1.434 1.324-1.99 1.404-.508.075-1.167.107-1.884-.118-.435-.138-.993-.323-1.706-.631-3.001-1.295-4.961-4.324-5.111-4.524-.15-.2-1.221-1.624-1.221-3.098 0-1.474.772-2.198 1.046-2.498.274-.3.598-.375.798-.375.2 0 .399.002.573.01.184.01.43-.07.673.514.249.6.847 2.074.922 2.224.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.314.391-.449.525-.15.149-.306.311-.131.611.175.3.776 1.281 1.667 2.076 1.145 1.021 2.111 1.338 2.411 1.488.3.15.474.125.649-.075.175-.2.748-.874.948-1.174.2-.3.399-.25.673-.15.274.1 1.746.824 2.045.974.3.15.499.225.573.35.075.125.075.724-.171 1.417z"/></svg>',
+        phone: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>',
+        globe: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>',
+        instagram: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>',
+        youtube: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>',
+        map: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>',
+        menu: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>',
+        file: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>',
+        calendar: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
+        mail: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>',
+        facebook: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>',
+        link: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>'
+      };
+
+      const ICON_COPY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+      const ICON_CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      const ICON_SIGNAL = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>';
+
+      let toastTimer = null;
+
+      function showToast(message) {
+        const toast = $("copy-toast");
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("is-visible");
+        }, 2100);
+      }
+
+      // Reliable iFrame-safe clipboard copy
+      function copyToClipboard(text) {
+        try {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.top = "-9999px";
+          textarea.style.left = "-9999px";
+          document.body.appendChild(textarea);
+          textarea.select();
+          textarea.setSelectionRange(0, textarea.value.length);
+          const ok = document.execCommand("copy");
+          document.body.removeChild(textarea);
+          if (ok) return true;
+        } catch (err) {
+          // Fall through
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (err) {
+          return false;
+        }
+        return false;
+      }
+
+      // Apply Color Theme
+      function applyTheme(themeName) {
+        const valid = THEME_META_COLORS[themeName] ? themeName : "dark";
+        document.documentElement.setAttribute("data-theme", valid);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", THEME_META_COLORS[valid]);
+        document.querySelectorAll("[data-set-theme]").forEach(function (btn) {
+          btn.classList.toggle("is-active", btn.getAttribute("data-set-theme") === valid);
+        });
+      }
+
+      // Portrait Background Slideshow Engine (3s Slow Zoom + Smooth Crossfade)
+      const bgSlideshowEl = $("bg-slideshow");
+      let slideshowTimer = null;
+      let currentSlideList = [];
+      let currentSlideIdx = 0;
+      let uploadedPhotoUrls = [];
+      let uploadedLogoUrl = null;
+
+      function stopSlideshowTimer() {
+        if (slideshowTimer) {
+          clearInterval(slideshowTimer);
+          slideshowTimer = null;
+        }
+      }
+
+      function activateSlide(slides, nextIdx, prevIdx) {
+        const useZoom = CONFIG.slideshowZoom !== false && slides.length > 1;
+        const nextSlide = slides[nextIdx];
+        if (!nextSlide) return;
+
+        nextSlide.classList.remove("is-zooming");
+        void nextSlide.offsetWidth;
+        nextSlide.classList.add("is-active");
+        if (useZoom) nextSlide.classList.add("is-zooming");
+
+        if (typeof prevIdx === "number" && prevIdx !== nextIdx && slides[prevIdx]) {
+          const prevSlide = slides[prevIdx];
+          prevSlide.classList.remove("is-active");
+          setTimeout(function () {
+            if (!prevSlide.classList.contains("is-active")) {
+              prevSlide.classList.remove("is-zooming");
+            }
+          }, 1250);
+        }
+      }
+
+      function startBackgroundSlideshow(sources) {
+        if (!bgSlideshowEl) return;
+        stopSlideshowTimer();
+        bgSlideshowEl.innerHTML = "";
+
+        const validSources = (Array.isArray(sources) ? sources : [sources]).filter(Boolean);
+        currentSlideList = [];
+        currentSlideIdx = 0;
+
+        if (!validSources.length) return;
+
+        const intervalMs = Math.max(1800, Number(CONFIG.slideshowInterval) || 3000);
+        bgSlideshowEl.style.setProperty("--kb-duration", (intervalMs + 1350) + "ms");
+
+        validSources.forEach(function (src) {
+          const img = document.createElement("img");
+          img.className = "bg-slide";
+          img.alt = "";
+          img.decoding = "async";
+          img.onerror = function () { img.style.display = "none"; };
+          img.src = src;
+          bgSlideshowEl.appendChild(img);
+          currentSlideList.push(img);
+        });
+
+        activateSlide(currentSlideList, 0, null);
+
+        if (currentSlideList.length > 1) {
+          slideshowTimer = setInterval(function () {
+            if (document.hidden || currentSlideList.length < 2) return;
+            const prevIdx = currentSlideIdx;
+            currentSlideIdx = (currentSlideIdx + 1) % currentSlideList.length;
+            activateSlide(currentSlideList, currentSlideIdx, prevIdx);
+          }, intervalMs);
+        }
+      }
+
+      // Circular Logo Loader
+      const logoImgEl = $("brand-logo-img");
+      const logoSvgEl = $("brand-logo-svg");
+
+      function showGeneratedLogo() {
+        if (logoImgEl) {
+          logoImgEl.classList.add("is-hidden");
+          logoImgEl.removeAttribute("src");
+        }
+        if (logoSvgEl) logoSvgEl.classList.remove("is-hidden");
+      }
+
+      function setCustomLogo(src) {
+        if (!src || !logoImgEl) {
+          showGeneratedLogo();
+          return;
+        }
+        logoImgEl.onload = function () {
+          logoImgEl.classList.remove("is-hidden");
+          if (logoSvgEl) logoSvgEl.classList.add("is-hidden");
+        };
+        logoImgEl.onerror = function () { showGeneratedLogo(); };
+        logoImgEl.alt = (CONFIG.brandName || "Brand") + " Logo";
+        logoImgEl.src = src;
+      }
+
+      // Build a Mobile Bento Action Tile
+      function createBentoTile(opts) {
+        const anchor = document.createElement("a");
+        anchor.className = "bento-tile";
+        anchor.href = opts.url;
+        if (opts.external !== false) {
+          anchor.target = "_blank";
+          anchor.rel = "noopener noreferrer";
+        } else if (/^(tel:|mailto:)/i.test(opts.url)) {
+          anchor.target = "_top";
+        }
+
+        // In sandboxed app previews, tel: dialers are often blocked by the container.
+        // Give instant visual feedback + copy the number without blocking native dialing on live pages.
+        if (/^tel:/i.test(opts.url)) {
+          anchor.addEventListener("click", function () {
+            const dialNumber = opts.url.replace(/^tel:/i, "");
+            let inIframe = false;
+            try {
+              inIframe = window.self !== window.top;
+            } catch (err) {
+              inIframe = true;
+            }
+            if (inIframe) {
+              copyToClipboard(dialNumber);
+              showToast("Dialing " + dialNumber + " (copied in preview)");
+            }
+          });
+        }
+
+        const iconWrap = document.createElement("span");
+        iconWrap.className = "bento-icon" + (opts.isWhatsApp ? " bento-icon--wa" : "");
+        iconWrap.setAttribute("aria-hidden", "true");
+        iconWrap.innerHTML = ICONS[opts.icon] || ICONS.link;
+
+        const textWrap = document.createElement("span");
+        textWrap.className = "bento-text";
+
+        const titleEl = document.createElement("span");
+        titleEl.className = "bento-title";
+        titleEl.textContent = opts.title || "Open Link";
+        textWrap.appendChild(titleEl);
+
+        if (opts.subtitle) {
+          const subEl = document.createElement("span");
+          subEl.className = "bento-sub";
+          subEl.textContent = opts.subtitle;
+          textWrap.appendChild(subEl);
+        }
+
+        anchor.appendChild(iconWrap);
+        anchor.appendChild(textWrap);
+        return anchor;
+      }
+
+      // Hydrate Brand Text & Links
+      document.title = (CONFIG.brandName || "Smart QR Hub") + " — Smart QR Hub";
+      if ($("brand-name")) $("brand-name").textContent = CONFIG.brandName || "ABISS RESIDENCY";
+      if ($("brand-subtitle")) $("brand-subtitle").textContent = CONFIG.subtitle || "";
+      if ($("footer-credit")) $("footer-credit").textContent = CONFIG.footerCredit || "";
+
+      const reviewLink = $("link-google-review");
+      if (reviewLink && CONFIG.googleReviewUrl) {
+        reviewLink.href = CONFIG.googleReviewUrl;
+      }
+
+      // Render Bento Action Grid from CONFIG
+      const bentoGridEl = $("bento-grid");
+      if (bentoGridEl) {
+        bentoGridEl.innerHTML = "";
+
+        if (CONFIG.whatsapp && CONFIG.whatsapp.number) {
+          const cleanNum = String(CONFIG.whatsapp.number).replace(/[^\d]/g, "");
+          const encodedMsg = encodeURIComponent(CONFIG.whatsapp.message || "");
+          bentoGridEl.appendChild(createBentoTile({
+            title: CONFIG.whatsapp.title || "WhatsApp",
+            subtitle: CONFIG.whatsapp.subtitle || "Help & Support",
+            url: "https://wa.me/" + cleanNum + (encodedMsg ? "?text=" + encodedMsg : ""),
+            icon: "whatsapp",
+            isWhatsApp: true,
+            external: true
+          }));
+        }
+
+        if (CONFIG.phone && CONFIG.phone.number) {
+          bentoGridEl.appendChild(createBentoTile({
+            title: CONFIG.phone.title || "Call Reception",
+            subtitle: CONFIG.phone.subtitle || "",
+            url: "tel:" + String(CONFIG.phone.number).replace(/[^\d+]/g, ""),
+            icon: "phone",
+            external: false
+          }));
+        }
+
+        if (Array.isArray(CONFIG.customButtons)) {
+          CONFIG.customButtons.forEach(function (btn) {
+            if (!btn || !btn.url) return;
+            const isSpecialProto = /^(mailto:|tel:)/i.test(btn.url);
+            bentoGridEl.appendChild(createBentoTile({
+              title: btn.title || "Open Link",
+              subtitle: btn.subtitle || "",
+              url: btn.url,
+              icon: btn.icon || "link",
+              external: !isSpecialProto
+            }));
+          });
+        }
+      }
+
+      // Render Multi-Zone Wi-Fi Networks inside the Bottom Sheet
+      const wifiListEl = $("wifi-list");
+      const wifiTriggerSub = $("wifi-trigger-sub");
+      const networks = Array.isArray(CONFIG.wifiNetworks) ? CONFIG.wifiNetworks.filter(Boolean) : [];
+
+      if (wifiTriggerSub) {
+        const count = networks.length;
+        wifiTriggerSub.textContent = count === 1
+          ? "1 Network • Tap to View"
+          : count + " Networks • Tap to View";
+      }
+
+      if (wifiListEl) {
+        wifiListEl.innerHTML = "";
+
+        networks.forEach(function (net) {
+          const card = document.createElement("article");
+          card.className = "wifi-net-card";
+
+          if (net.zone) {
+            const badge = document.createElement("span");
+            badge.className = "wifi-zone-badge";
+            badge.innerHTML = ICON_SIGNAL + "<span></span>";
+            badge.querySelector("span").textContent = net.zone;
+            card.appendChild(badge);
+          }
+
+          const credsBox = document.createElement("div");
+          credsBox.className = "wifi-creds-box";
+
+          const ssidRow = document.createElement("div");
+          ssidRow.className = "wifi-cred-row";
+          const ssidLbl = document.createElement("span");
+          ssidLbl.className = "wifi-cred-label";
+          ssidLbl.textContent = "Network";
+          const ssidVal = document.createElement("span");
+          ssidVal.className = "wifi-ssid-val";
+          ssidVal.textContent = net.ssid || "Guest_WiFi";
+          ssidRow.appendChild(ssidLbl);
+          ssidRow.appendChild(ssidVal);
+          credsBox.appendChild(ssidRow);
+
+          const passRow = document.createElement("div");
+          passRow.className = "wifi-cred-row";
+          const passLbl = document.createElement("span");
+          passLbl.className = "wifi-cred-label";
+          passLbl.textContent = "Password";
+          const passVal = document.createElement("span");
+          passVal.className = "wifi-pass-val";
+          passVal.textContent = net.password || "";
+          passRow.appendChild(passLbl);
+          passRow.appendChild(passVal);
+          credsBox.appendChild(passRow);
+
+          card.appendChild(credsBox);
+
+          if (net.note) {
+            const noteEl = document.createElement("p");
+            noteEl.className = "wifi-note";
+            noteEl.textContent = net.note;
+            card.appendChild(noteEl);
+          }
+
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "btn-copy-pass";
+          copyBtn.innerHTML = ICON_COPY + "<span>Copy Password</span>";
+
+          let resetBtnTimer = null;
+          copyBtn.addEventListener("click", function () {
+            const pwd = net.password || "";
+            const ok = copyToClipboard(pwd);
+            if (ok) {
+              copyBtn.classList.add("is-copied");
+              copyBtn.innerHTML = ICON_CHECK + "<span>Copied!</span>";
+              showToast("Copied password for " + (net.ssid || "Wi-Fi"));
+              clearTimeout(resetBtnTimer);
+              resetBtnTimer = setTimeout(function () {
+                copyBtn.classList.remove("is-copied");
+                copyBtn.innerHTML = ICON_COPY + "<span>Copy Password</span>";
+              }, 2000);
+            } else {
+              showToast("Tap password above to copy manually");
+            }
+          });
+
+          card.appendChild(copyBtn);
+          wifiListEl.appendChild(card);
+        });
+      }
+
+      // Multi-Wi-Fi Slide-Up Bottom Sheet Controls
+      const wifiModal = $("wifi-modal");
+      const btnOpenWifi = $("btn-open-wifi");
+      const btnCloseWifi = $("btn-close-wifi");
+
+      function openWifiSheet() {
+        if (!wifiModal) return;
+        wifiModal.classList.add("is-open");
+        wifiModal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+      }
+
+      function closeWifiSheet() {
+        if (!wifiModal) return;
+        wifiModal.classList.remove("is-open");
+        wifiModal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+      }
+
+      if (btnOpenWifi) btnOpenWifi.addEventListener("click", openWifiSheet);
+      if (btnCloseWifi) btnCloseWifi.addEventListener("click", closeWifiSheet);
+      if (wifiModal) {
+        wifiModal.addEventListener("click", function (e) {
+          if (e.target === wifiModal) closeWifiSheet();
+        });
+      }
+
+      // Preview Studio Controls (Hidden automatically when CONFIG.showPreviewBar is false)
+      const appShell = $("app-shell");
+      const btnToggleStudio = $("btn-toggle-studio");
+      const btnCloseStudio = $("btn-close-studio");
+      const previewDrawer = $("preview-drawer");
+      const btnSampleSlideshow = $("btn-sample-slideshow");
+      const inputUploadPhoto = $("input-upload-photo");
+      const inputUploadLogo = $("input-upload-logo");
+      const btnResetLogo = $("btn-reset-logo");
+
+      function setStudioOpen(isOpen) {
+        if (!previewDrawer || !btnToggleStudio) return;
+        previewDrawer.classList.toggle("is-open", isOpen);
+        btnToggleStudio.setAttribute("aria-expanded", String(isOpen));
+      }
+
+      function clearSamplePhotoActive() {
+        if (btnSampleSlideshow) btnSampleSlideshow.classList.remove("is-active");
+        document.querySelectorAll("[data-sample-photo]").forEach(function (el) {
+          el.classList.remove("is-active");
+        });
+      }
+
+      if (CONFIG.showPreviewBar) {
+        if (appShell) appShell.classList.add("has-studio");
+        if (btnToggleStudio) btnToggleStudio.classList.remove("is-hidden");
+
+        if (btnToggleStudio) {
+          btnToggleStudio.addEventListener("click", function () {
+            const isOpen = previewDrawer && previewDrawer.classList.contains("is-open");
+            setStudioOpen(!isOpen);
+          });
+        }
+
+        if (btnCloseStudio) {
+          btnCloseStudio.addEventListener("click", function () {
+            setStudioOpen(false);
+          });
+        }
+
+        document.querySelectorAll("[data-set-theme]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            applyTheme(btn.getAttribute("data-set-theme"));
+          });
+        });
+
+        if (btnSampleSlideshow) {
+          btnSampleSlideshow.addEventListener("click", function () {
+            clearSamplePhotoActive();
+            btnSampleSlideshow.classList.add("is-active");
+            startBackgroundSlideshow(SAMPLE_PHOTOS);
+          });
+        }
+
+        document.querySelectorAll("[data-sample-photo]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const idx = Number(btn.getAttribute("data-sample-photo"));
+            if (!SAMPLE_PHOTOS[idx]) return;
+            clearSamplePhotoActive();
+            btn.classList.add("is-active");
+            startBackgroundSlideshow([SAMPLE_PHOTOS[idx]]);
+          });
+        });
+
+        if (inputUploadPhoto) {
+          inputUploadPhoto.addEventListener("change", function (e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            uploadedPhotoUrls.forEach(function (u) { URL.revokeObjectURL(u); });
+            uploadedPhotoUrls = files.map(function (file) { return URL.createObjectURL(file); });
+            clearSamplePhotoActive();
+            startBackgroundSlideshow(uploadedPhotoUrls);
+            showToast(uploadedPhotoUrls.length > 1
+              ? "Slideshow active (" + uploadedPhotoUrls.length + " photos)"
+              : "Background photo updated");
+          });
+        }
+
+        if (inputUploadLogo) {
+          inputUploadLogo.addEventListener("change", function (e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            if (uploadedLogoUrl) URL.revokeObjectURL(uploadedLogoUrl);
+            uploadedLogoUrl = URL.createObjectURL(file);
+            setCustomLogo(uploadedLogoUrl);
+            showToast("Custom logo updated");
+          });
+        }
+
+        if (btnResetLogo) {
+          btnResetLogo.addEventListener("click", function () {
+            if (uploadedLogoUrl) {
+              URL.revokeObjectURL(uploadedLogoUrl);
+              uploadedLogoUrl = null;
+            }
+            if (inputUploadLogo) inputUploadLogo.value = "";
+            showGeneratedLogo();
+            showToast("Default SVG crest restored");
+          });
+        }
+      } else {
+        if (appShell) appShell.classList.remove("has-studio");
+        if (btnToggleStudio) btnToggleStudio.classList.add("is-hidden");
+        setStudioOpen(false);
+      }
+
+      // Close open modal/drawer on Escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (wifiModal && wifiModal.classList.contains("is-open")) closeWifiSheet();
+          if (previewDrawer && previewDrawer.classList.contains("is-open")) setStudioOpen(false);
+        }
+      });
+
+      // Initialize Theme, Circular Logo, and Portrait Background Slideshow
+      applyTheme(CONFIG.theme);
+      setCustomLogo(CONFIG.logoUrl);
+
+      const initialPhotos = (Array.isArray(CONFIG.backgroundImages) && CONFIG.backgroundImages.length)
+        ? CONFIG.backgroundImages
+        : SAMPLE_PHOTOS;
+      startBackgroundSlideshow(initialPhotos);
+    })();
+  </script>
+</body>
+</html>
